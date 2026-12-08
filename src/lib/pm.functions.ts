@@ -956,8 +956,8 @@ export const createMeeting = createServerFn({ method: "POST" })
         user_id: context.userId,
         ...data,
         scheduled_at: data.scheduled_at ?? new Date().toISOString(),
-        attendees: attendees as unknown as Json,
-        transcript: [] as unknown as Json,
+        attendees: attendees as unknown as NonNullable<Json>,
+        transcript: [] as unknown as NonNullable<Json>,
       })
       .select()
       .single();
@@ -1025,7 +1025,7 @@ export const addMeetingAttendee = createServerFn({ method: "POST" })
     const next = [...current, toAdd];
     const { data: row, error } = await context.supabase
       .from("meetings")
-      .update({ attendees: next as unknown as Json })
+      .update({ attendees: next as unknown as NonNullable<Json> })
       .eq("id", data.id)
       .select()
       .single();
@@ -1043,7 +1043,7 @@ export const removeMeetingAttendee = createServerFn({ method: "POST" })
     const next = attendeesOf(meeting).filter((a) => a.role_key !== data.role_key);
     const { data: row, error } = await context.supabase
       .from("meetings")
-      .update({ attendees: next as unknown as Json })
+      .update({ attendees: next as unknown as NonNullable<Json> })
       .eq("id", data.id)
       .select()
       .single();
@@ -1060,7 +1060,7 @@ export const startMeeting = createServerFn({ method: "POST" })
     const roster = await loadRoster(context.supabase, context.userId);
     if (attendees.length === 0) {
       const fresh = attendeesForKind(roster, meeting.kind);
-      await context.supabase.from("meetings").update({ attendees: fresh as unknown as Json }).eq("id", meeting.id);
+      await context.supabase.from("meetings").update({ attendees: fresh as unknown as NonNullable<Json> }).eq("id", meeting.id);
     }
     // Opening turn: PM (or first attendee) frames the meeting.
     const list = attendees.length ? attendees : attendeesForKind(roster, meeting.kind);
@@ -1087,7 +1087,7 @@ Open the meeting in 1-2 sentences. Greet the room, name what we're here to resol
     };
     const { data: row } = await context.supabase
       .from("meetings")
-      .update({ transcript: [turn] as unknown as Json, attendees: list as unknown as Json })
+      .update({ transcript: [turn] as unknown as NonNullable<Json>, attendees: list as unknown as NonNullable<Json> })
       .eq("id", meeting.id)
       .select()
       .single();
@@ -1112,7 +1112,7 @@ export const speakInMeeting = createServerFn({ method: "POST" })
     };
     const next = [...transcript, turn];
     const { data: row } = await context.supabase
-      .from("meetings").update({ transcript: next as unknown as Json }).eq("id", meeting.id).select().single();
+      .from("meetings").update({ transcript: next as unknown as NonNullable<Json> }).eq("id", meeting.id).select().single();
     return row;
   });
 
@@ -1133,7 +1133,7 @@ export const noteInMeeting = createServerFn({ method: "POST" })
       body: data.body.trim(),
     };
     const { data: row } = await context.supabase
-      .from("meetings").update({ transcript: [...transcript, turn] as unknown as Json }).eq("id", meeting.id).select().single();
+      .from("meetings").update({ transcript: [...transcript, turn] as unknown as NonNullable<Json> }).eq("id", meeting.id).select().single();
     return row;
   });
 
@@ -1197,7 +1197,7 @@ Speak ONLY as ${speaker.name}. 1-3 sentences. Stay in character. React to what w
     };
     const { data: row } = await context.supabase
       .from("meetings")
-      .update({ transcript: [...transcript, turn] as unknown as Json, attendees: attendees as unknown as Json })
+      .update({ transcript: [...transcript, turn] as unknown as NonNullable<Json>, attendees: attendees as unknown as NonNullable<Json> })
       .eq("id", meeting.id)
       .select()
       .single();

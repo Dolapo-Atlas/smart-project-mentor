@@ -19,6 +19,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WalkthroughRouteImport } from './routes/walkthrough'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
@@ -47,6 +48,7 @@ import { Route as AuthenticatedAdminLandingRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminMarketingRouteImport } from './routes/_authenticated/admin.marketing'
 import { Route as AuthenticatedAdminSignupsRouteImport } from './routes/_authenticated/admin.signups'
 import { Route as AuthenticatedAdminTrackingRouteImport } from './routes/_authenticated/admin.tracking'
+import { Route as AuthenticatedAdminWalkthroughRouteImport } from './routes/_authenticated/admin.walkthrough'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
 import { Route as AuthenticatedAppAccountRouteImport } from './routes/_authenticated/app.account'
 import { Route as AuthenticatedAppBudgetRouteImport } from './routes/_authenticated/app.budget'
@@ -135,6 +137,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WalkthroughRoute = WalkthroughRouteImport.update({
+  id: '/walkthrough',
+  path: '/walkthrough',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
@@ -286,6 +293,12 @@ const AuthenticatedAdminTrackingRoute =
   AuthenticatedAdminTrackingRouteImport.update({
     id: '/admin/tracking',
     path: '/admin/tracking',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminWalkthroughRoute =
+  AuthenticatedAdminWalkthroughRouteImport.update({
+    id: '/admin/walkthrough',
+    path: '/admin/walkthrough',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
@@ -515,6 +528,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
+  '/walkthrough': typeof WalkthroughRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/onboarding': typeof AuthenticatedOnboardingRoute
@@ -543,6 +557,7 @@ export interface FileRoutesByFullPath {
   '/admin/marketing': typeof AuthenticatedAdminMarketingRoute
   '/admin/signups': typeof AuthenticatedAdminSignupsRoute
   '/admin/tracking': typeof AuthenticatedAdminTrackingRoute
+  '/admin/walkthrough': typeof AuthenticatedAdminWalkthroughRoute
   '/app/account': typeof AuthenticatedAppAccountRoute
   '/app/budget': typeof AuthenticatedAppBudgetRoute
   '/app/changes': typeof AuthenticatedAppChangesRoute
@@ -594,6 +609,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
+  '/walkthrough': typeof WalkthroughRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/orientation': typeof AuthenticatedOrientationRoute
@@ -621,6 +637,7 @@ export interface FileRoutesByTo {
   '/admin/marketing': typeof AuthenticatedAdminMarketingRoute
   '/admin/signups': typeof AuthenticatedAdminSignupsRoute
   '/admin/tracking': typeof AuthenticatedAdminTrackingRoute
+  '/admin/walkthrough': typeof AuthenticatedAdminWalkthroughRoute
   '/app/account': typeof AuthenticatedAppAccountRoute
   '/app/budget': typeof AuthenticatedAppBudgetRoute
   '/app/changes': typeof AuthenticatedAppChangesRoute
@@ -674,6 +691,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
+  '/walkthrough': typeof WalkthroughRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
@@ -702,6 +720,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/marketing': typeof AuthenticatedAdminMarketingRoute
   '/_authenticated/admin/signups': typeof AuthenticatedAdminSignupsRoute
   '/_authenticated/admin/tracking': typeof AuthenticatedAdminTrackingRoute
+  '/_authenticated/admin/walkthrough': typeof AuthenticatedAdminWalkthroughRoute
   '/_authenticated/app/account': typeof AuthenticatedAppAccountRoute
   '/_authenticated/app/budget': typeof AuthenticatedAppBudgetRoute
   '/_authenticated/app/changes': typeof AuthenticatedAppChangesRoute
@@ -755,6 +774,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/terms'
+    | '/walkthrough'
     | '/.well-known/oauth-protected-resource'
     | '/app'
     | '/onboarding'
@@ -783,6 +803,7 @@ export interface FileRouteTypes {
     | '/admin/marketing'
     | '/admin/signups'
     | '/admin/tracking'
+    | '/admin/walkthrough'
     | '/app/account'
     | '/app/budget'
     | '/app/changes'
@@ -834,6 +855,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/terms'
+    | '/walkthrough'
     | '/.well-known/oauth-protected-resource'
     | '/onboarding'
     | '/orientation'
@@ -861,6 +883,7 @@ export interface FileRouteTypes {
     | '/admin/marketing'
     | '/admin/signups'
     | '/admin/tracking'
+    | '/admin/walkthrough'
     | '/app/account'
     | '/app/budget'
     | '/app/changes'
@@ -913,6 +936,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/terms'
+    | '/walkthrough'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/app'
     | '/_authenticated/onboarding'
@@ -941,6 +965,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/marketing'
     | '/_authenticated/admin/signups'
     | '/_authenticated/admin/tracking'
+    | '/_authenticated/admin/walkthrough'
     | '/_authenticated/app/account'
     | '/_authenticated/app/budget'
     | '/_authenticated/app/changes'
@@ -994,6 +1019,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   TermsRoute: typeof TermsRoute
+  WalkthroughRoute: typeof WalkthroughRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   CertSlugRoute: typeof CertSlugRoute
   CertificateCodeRoute: typeof CertificateCodeRoute
@@ -1092,6 +1118,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/walkthrough': {
+      id: '/walkthrough'
+      path: '/walkthrough'
+      fullPath: '/walkthrough'
+      preLoaderRoute: typeof WalkthroughRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.well-known/oauth-protected-resource': {
@@ -1288,6 +1321,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/tracking'
       fullPath: '/admin/tracking'
       preLoaderRoute: typeof AuthenticatedAdminTrackingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/walkthrough': {
+      id: '/_authenticated/admin/walkthrough'
+      path: '/admin/walkthrough'
+      fullPath: '/admin/walkthrough'
+      preLoaderRoute: typeof AuthenticatedAdminWalkthroughRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/app/': {
@@ -1655,6 +1695,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminMarketingRoute: typeof AuthenticatedAdminMarketingRoute
   AuthenticatedAdminSignupsRoute: typeof AuthenticatedAdminSignupsRoute
   AuthenticatedAdminTrackingRoute: typeof AuthenticatedAdminTrackingRoute
+  AuthenticatedAdminWalkthroughRoute: typeof AuthenticatedAdminWalkthroughRoute
   AuthenticatedProjectIntroTemplateIdRoute: typeof AuthenticatedProjectIntroTemplateIdRoute
 }
 
@@ -1669,6 +1710,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminMarketingRoute: AuthenticatedAdminMarketingRoute,
   AuthenticatedAdminSignupsRoute: AuthenticatedAdminSignupsRoute,
   AuthenticatedAdminTrackingRoute: AuthenticatedAdminTrackingRoute,
+  AuthenticatedAdminWalkthroughRoute: AuthenticatedAdminWalkthroughRoute,
   AuthenticatedProjectIntroTemplateIdRoute:
     AuthenticatedProjectIntroTemplateIdRoute,
 }
@@ -1687,6 +1729,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   TermsRoute: TermsRoute,
+  WalkthroughRoute: WalkthroughRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   CertSlugRoute: CertSlugRoute,

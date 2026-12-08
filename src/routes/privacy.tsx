@@ -14,7 +14,7 @@ export const Route = createFileRoute("/privacy")({
         <li>Account and profile information, such as your name, email address, selected role and information you choose to provide about your background or goals. Password authentication is handled by our authentication service.</li>
         <li>Simulation information, including your decisions, written responses, documents, messages, progress, scores and credentials.</li>
         <li>Usage and technical information, including pages and features used, engagement events, browser and device information, network information and campaign attribution where available.</li>
-        <li>Support information you provide when contacting us.</li>
+        <li>Support information you provide when contacting us, and walkthrough registration details such as your name, email, role, optional question and permission to receive event information. We use these to organise the walkthrough and respond to your request; registering does not sign you up for general marketing.</li>
         <li>If you use a payment feature, payment and purchase records supplied by our payment provider. Card details are handled by the payment provider rather than entered into Atlas simulation documents.</li>
       </ul>
       <h2>3. Purposes and legal bases</h2>
