@@ -5,6 +5,8 @@ import { ReportingPack } from "@/components/dashboard/reporting-pack";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { listStatusReports, upsertStatusReport } from "@/lib/pm.functions";
+import { getActiveProject } from "@/lib/projects.functions";
+import { scenarioFor } from "@/lib/scenarios";
 import { getOverview } from "@/lib/sim.functions";
 import { listTasksRich } from "@/lib/tasks.functions";
 import { useEffect, useRef, useState } from "react";
@@ -47,7 +49,9 @@ type ReportRow = {
   submitted_at: string | null;
 };
 
-function reportToHtml(r: ReportRow): string {
+type ReportContext = { projectName: string; organisation: string; sponsorName: string };
+
+function reportToHtml(r: ReportRow, context: ReportContext): string {
   const esc = (s: string | null | undefined) =>
     (s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c] as string));
   const nl2br = (s: string | null | undefined) => esc(s).replace(/\n/g, "<br/>");
@@ -66,19 +70,19 @@ function reportToHtml(r: ReportRow): string {
  .feedback{background:#f8f8f6;border:1px solid #e5e5e0;padding:12px 16px;border-radius:6px;margin-top:8px}
 </style></head><body>
 <h1>Weekly Status Report</h1>
-<div class="meta">Digital Care Records Rollout · Atlas Enterprise<br/>Week of <strong>${r.week_start}</strong> · <span class="rag">${r.rag_summary}</span>${r.ai_score != null ? `<span class="score">${r.ai_score}/100</span>` : ""}</div>
+<div class="meta">${esc(context.projectName)} · ${esc(context.organisation)}<br/>Week of <strong>${r.week_start}</strong> · <span class="rag">${r.rag_summary}</span>${r.ai_score != null ? `<span class="score">${r.ai_score}/100</span>` : ""}</div>
 <h2>Achievements this week</h2><p>${nl2br(r.achievements) || "<em>—</em>"}</p>
 <h2>Plan for next week</h2><p>${nl2br(r.next_week) || "<em>—</em>"}</p>
 <h2>Risks &amp; blockers</h2><p>${nl2br(r.risks_blockers) || "<em>—</em>"}</p>
 ${fb ? `<h2>Sponsor feedback</h2><div class="feedback"><p><strong>${esc(fb.summary)}</strong></p>
 <p><strong>Strengths</strong></p><ul>${fb.strengths.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
 <p><strong>Weaknesses</strong></p><ul>${fb.weaknesses.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-<p><em>${esc(fb.sponsor_reaction)}</em> — David Okafor, Executive Sponsor</p></div>` : ""}
+<p><em>${esc(fb.sponsor_reaction)}</em> — ${esc(context.sponsorName)}, Project Sponsor</p></div>` : ""}
 </body></html>`;
 }
 
-function downloadReport(r: ReportRow, format: "doc" | "pdf") {
-  const html = reportToHtml(r);
+function downloadReport(r: ReportRow, format: "doc" | "pdf", context: ReportContext) {
+  const html = reportToHtml(r, context);
   if (format === "doc") {
     const blob = new Blob(
       ["\ufeff", '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">', html, "</html>"],
@@ -112,6 +116,13 @@ function Reports() {
   const upsert = useServerFn(upsertStatusReport);
   const fetchOverview = useServerFn(getOverview);
   const fetchTasks = useServerFn(listTasksRich);
+  const fetchActive = useServerFn(getActiveProject);
+  const { data: activeProject } = useQuery({ queryKey: ["active-project"], queryFn: () => fetchActive() });
+  const reportContext: ReportContext = {
+    projectName: (activeProject as any)?.display_name ?? (activeProject as any)?.project_templates?.title ?? "Atlas Simulation",
+    organisation: scenarioFor((activeProject as any)?.project_templates?.slug)?.organisation ?? "Atlas Enterprise",
+    sponsorName: (activeProject as any)?.project_templates?.sponsor_name ?? "Project Sponsor",
+  };
   const { data: reports } = useQuery({ queryKey: ["status_reports"], queryFn: () => fetchReports() });
   const { data: overview } = useQuery({ queryKey: ["overview"], queryFn: () => fetchOverview() });
   const { data: allTasks } = useQuery({
@@ -227,7 +238,7 @@ function Reports() {
         <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Cadence</div>
         <h1 className="font-display text-4xl font-medium">Weekly status report</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Every Monday, send a status report to the sponsor. The AI panel scores it and Mr Okafor reacts in your inbox.
+          Every Monday, send a status report to the sponsor. The AI panel scores it and {reportContext.sponsorName} reacts in your inbox.
         </p>
         {search.task && linkedTask && (
           <div className="mt-3 inline-flex items-start gap-2 rounded-md border border-primary/40 bg-primary/5 px-3 py-2 text-xs">
@@ -346,10 +357,10 @@ function Reports() {
                   <span className="text-sm text-muted-foreground">
                     {r.ai_score != null ? `${r.ai_score}/100` : "Not scored"}
                   </span>
-                  <Button size="sm" variant="outline" onClick={() => downloadReport(r as unknown as ReportRow, "doc")}>
+                  <Button size="sm" variant="outline" onClick={() => downloadReport(r as unknown as ReportRow, "doc", reportContext)}>
                     <FileText className="mr-1.5 h-3.5 w-3.5" /> Word
                   </Button>
-                  <Button size="sm" variant="outline" onClick={() => downloadReport(r as unknown as ReportRow, "pdf")}>
+                  <Button size="sm" variant="outline" onClick={() => downloadReport(r as unknown as ReportRow, "pdf", reportContext)}>
                     <Download className="mr-1.5 h-3.5 w-3.5" /> PDF
                   </Button>
                 </div>

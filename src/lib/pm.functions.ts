@@ -443,15 +443,14 @@ export const seedBudgetIfEmpty = createServerFn({ method: "POST" })
       amount: b.amount,
       kind: "planned" as const,
     }));
-    // Idempotent: a unique index on (user_id, project_instance_id, category,
-    // description, kind) makes a concurrent second seed a no-op instead of a
-    // duplicate baseline.
+    // Idempotent: the partial unique index on (user_id, project_instance_id,
+    // category, description, kind) makes a concurrent second seed a no-op.
+    // Do not name an ON CONFLICT target here: PostgreSQL requires the index's
+    // WHERE predicate for a targeted upsert, while unrestricted DO NOTHING
+    // matches the partial index correctly.
     const { error } = await context.supabase
       .from("budget_lines")
-      .upsert(rows, {
-        onConflict: "user_id,project_instance_id,category,description,kind",
-        ignoreDuplicates: true,
-      });
+      .upsert(rows, { ignoreDuplicates: true });
     if (error) throw error;
     return { seeded: true };
   });

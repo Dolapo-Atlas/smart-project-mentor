@@ -58,7 +58,7 @@ function Gates() {
         <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Governance</div>
         <h1 className="font-display text-4xl font-medium">Phase gates</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          At the end of each phase, defend your work to the governance board (Sponsor + PMO + Finance + Clinical). A pass moves you forward exactly one phase — nothing else changes your phase.
+          At the end of each phase, defend your work to the governance board (Sponsor + PMO + relevant functional leads). A pass moves you forward exactly one phase — nothing else changes your phase.
         </p>
       </header>
 

@@ -6,13 +6,14 @@ import { BudgetBriefing } from "@/components/dashboard/budget-briefing";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { listBudget, addBudgetLine, deleteBudgetLine, seedBudgetIfEmpty } from "@/lib/pm.functions";
+import { getActiveProject } from "@/lib/projects.functions";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Trash2, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { LockedModuleGate } from "@/components/dashboard/locked-module-gate";
-import { TOTAL_BUDGET } from "@/lib/project-facts";
+import { factsFor } from "@/lib/project-facts";
 
 const budgetSearchSchema = z.object({ task: z.string().uuid().optional() });
 
@@ -38,25 +39,36 @@ function Budget() {
   const qc = useQueryClient();
   const search = useSearch({ from: "/_authenticated/app/budget" });
   const fetchLines = useServerFn(listBudget);
+  const fetchActive = useServerFn(getActiveProject);
   const seed = useServerFn(seedBudgetIfEmpty);
   const addFn = useServerFn(addBudgetLine);
   const delFn = useServerFn(deleteBudgetLine);
 
   const { data: lines } = useQuery({ queryKey: ["budget"], queryFn: () => fetchLines() });
+  const { data: activeProject } = useQuery({ queryKey: ["active-project"], queryFn: () => fetchActive() });
+  const totalBudget = activeProject
+    ? factsFor((activeProject as any).project_templates?.slug).totalBudget
+    : 0;
+  const budgetLabel = activeProject ? fmt(totalBudget) : "—";
 
   const seededOnce = useRef(false);
   useEffect(() => {
     if (seededOnce.current) return;
     seededOnce.current = true;
-    seed().then((r) => { if (r.seeded) qc.invalidateQueries({ queryKey: ["budget"] }); });
+    seed()
+      .then((r) => { if (r.seeded) qc.invalidateQueries({ queryKey: ["budget"] }); })
+      .catch((e) => {
+        seededOnce.current = false;
+        toast.error(e instanceof Error ? e.message : "Couldn't prepare the approved budget baseline");
+      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const planned = (lines ?? []).filter((l) => l.kind === "planned").reduce((s, l) => s + Number(l.amount), 0);
   const spent = (lines ?? []).filter((l) => l.kind === "actual" || l.kind === "invoice").reduce((s, l) => s + Number(l.amount), 0);
   const forecast = (lines ?? []).filter((l) => l.kind === "forecast").reduce((s, l) => s + Number(l.amount), 0);
-  const remaining = TOTAL_BUDGET - spent - forecast;
-  const burnPct = Math.min(100, Math.round(((spent + forecast) / TOTAL_BUDGET) * 100));
+  const remaining = totalBudget - spent - forecast;
+  const burnPct = totalBudget > 0 ? Math.min(100, Math.round(((spent + forecast) / totalBudget) * 100)) : 0;
 
   // Group by category
   const byCategory: Record<string, { planned: number; spent: number; forecast: number }> = {};
@@ -111,7 +123,7 @@ function Budget() {
         <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Finance</div>
         <h1 className="font-display text-4xl font-medium">Budget</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          £1,200,000 envelope. Track planned vs actuals, log vendor invoices, forecast change-request impacts.
+          {activeProject ? `${budgetLabel} envelope` : "Loading approved envelope"}. Track planned vs actuals, log vendor invoices, forecast change-request impacts.
         </p>
       </header>
 
@@ -141,13 +153,13 @@ function Budget() {
       <BudgetBriefing />
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Total budget" value={fmt(TOTAL_BUDGET)} />
-        <Stat label="Spent / invoiced" value={fmt(spent)} sub={`${Math.round((spent / TOTAL_BUDGET) * 100)}% of envelope`} />
+        <Stat label="Total budget" value={budgetLabel} />
+        <Stat label="Spent / invoiced" value={fmt(spent)} sub={totalBudget > 0 ? `${Math.round((spent / totalBudget) * 100)}% of envelope` : "Loading envelope"} />
         <Stat label="Forecast (CRs)" value={fmt(forecast)} />
         <Stat
           label={overBudget ? "Over budget" : "Remaining"}
-          value={fmt(remaining)}
-          tone={overBudget ? "text-destructive" : remaining < TOTAL_BUDGET * 0.1 ? "text-amber-600" : "text-emerald-700"}
+          value={budgetLabel === "—" ? "—" : fmt(remaining)}
+          tone={overBudget ? "text-destructive" : remaining < totalBudget * 0.1 ? "text-amber-600" : "text-emerald-700"}
         />
       </section>
 

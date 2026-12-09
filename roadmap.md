@@ -1,6 +1,6 @@
 # Atlas roadmap
 
-- [ ] Run a fresh CRM Implementation simulation end to end in a test account, repair any blockers found, and verify completion and certification
+- [x] Run a fresh CRM Implementation simulation end to end in the signed-in account, repair blockers, and verify completion and certification
 
 - [x] Create and exercise the January walkthrough registration page and owner notification
 - [x] Draft the training-provider outreach email
