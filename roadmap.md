@@ -1,5 +1,7 @@
 # Atlas roadmap
 
+- [ ] Run a fresh CRM Implementation simulation end to end in a test account, repair any blockers found, and verify completion and certification
+
 - [x] Create and exercise the January walkthrough registration page and owner notification
 - [x] Draft the training-provider outreach email
 - [ ] Confirm the January walkthrough date and time — Dolapo is still deciding; show unconfirmed details
