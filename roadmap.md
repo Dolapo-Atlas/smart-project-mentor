@@ -1,7 +1,7 @@
 # Atlas roadmap
 
 - [x] Partner with Atlas page, enquiry form, admin pipeline and brochure upload (tested end to end in preview)
-- [ ] Upload the partnership brochure PDF in Admin → Partnerships — waiting on Dolapo's brochure file
+- [x] Upload the partnership brochure PDF (8 pages, uploaded 22 Dec 2026)
 - [ ] Publish so /partnerships goes live on atlassim.co — waiting on Dolapo's go-ahead
 
 - [x] Run a fresh CRM Implementation simulation end to end in the signed-in account, repair blockers, and verify completion and certification
