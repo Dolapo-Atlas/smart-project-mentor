@@ -16,6 +16,7 @@ import { Route as AuthCallbackRouteImport } from './routes/auth-callback'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PartnershipsRouteImport } from './routes/partnerships'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -46,6 +47,7 @@ import { Route as AuthenticatedAdminEvalsRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminIntegrityRouteImport } from './routes/_authenticated/admin.integrity'
 import { Route as AuthenticatedAdminLandingRouteImport } from './routes/_authenticated/admin.landing'
 import { Route as AuthenticatedAdminMarketingRouteImport } from './routes/_authenticated/admin.marketing'
+import { Route as AuthenticatedAdminPartnershipsRouteImport } from './routes/_authenticated/admin.partnerships'
 import { Route as AuthenticatedAdminSignupsRouteImport } from './routes/_authenticated/admin.signups'
 import { Route as AuthenticatedAdminTrackingRouteImport } from './routes/_authenticated/admin.tracking'
 import { Route as AuthenticatedAdminWalkthroughRouteImport } from './routes/_authenticated/admin.walkthrough'
@@ -82,6 +84,7 @@ import { Route as AuthenticatedAppWorkplaceToolsRouteImport } from './routes/_au
 import { Route as AuthenticatedProjectIntroTemplateIdRouteImport } from './routes/_authenticated/project-intro.$templateId'
 import { Route as ApiPublicEarlyAccessRouteImport } from './routes/api/public/early-access'
 import { Route as ApiPublicGeminiTestRouteImport } from './routes/api/public/gemini-test'
+import { Route as ApiPublicPartnershipBrochureRouteImport } from './routes/api/public/partnership-brochure'
 import { Route as ApiPublicTtsRouteImport } from './routes/api/public/tts'
 import { Route as LovableEmailEventsRouteImport } from './routes/lovable/email/events'
 import { Route as AuthenticatedAppTemplateKindRouteImport } from './routes/_authenticated/app.template.$kind'
@@ -122,6 +125,11 @@ const CookiesRoute = CookiesRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnershipsRoute = PartnershipsRouteImport.update({
+  id: '/partnerships',
+  path: '/partnerships',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -281,6 +289,12 @@ const AuthenticatedAdminMarketingRoute =
   AuthenticatedAdminMarketingRouteImport.update({
     id: '/admin/marketing',
     path: '/admin/marketing',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminPartnershipsRoute =
+  AuthenticatedAdminPartnershipsRouteImport.update({
+    id: '/admin/partnerships',
+    path: '/admin/partnerships',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedAdminSignupsRoute =
@@ -479,6 +493,12 @@ const ApiPublicGeminiTestRoute = ApiPublicGeminiTestRouteImport.update({
   path: '/api/public/gemini-test',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPartnershipBrochureRoute =
+  ApiPublicPartnershipBrochureRouteImport.update({
+    id: '/api/public/partnership-brochure',
+    path: '/api/public/partnership-brochure',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicTtsRoute = ApiPublicTtsRouteImport.update({
   id: '/api/public/tts',
   path: '/api/public/tts',
@@ -525,6 +545,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/mcp': typeof McpRoute
+  '/partnerships': typeof PartnershipsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
@@ -555,6 +576,7 @@ export interface FileRoutesByFullPath {
   '/admin/integrity': typeof AuthenticatedAdminIntegrityRoute
   '/admin/landing': typeof AuthenticatedAdminLandingRoute
   '/admin/marketing': typeof AuthenticatedAdminMarketingRoute
+  '/admin/partnerships': typeof AuthenticatedAdminPartnershipsRoute
   '/admin/signups': typeof AuthenticatedAdminSignupsRoute
   '/admin/tracking': typeof AuthenticatedAdminTrackingRoute
   '/admin/walkthrough': typeof AuthenticatedAdminWalkthroughRoute
@@ -590,6 +612,7 @@ export interface FileRoutesByFullPath {
   '/project-intro/$templateId': typeof AuthenticatedProjectIntroTemplateIdRoute
   '/api/public/early-access': typeof ApiPublicEarlyAccessRoute
   '/api/public/gemini-test': typeof ApiPublicGeminiTestRoute
+  '/api/public/partnership-brochure': typeof ApiPublicPartnershipBrochureRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/lovable/email/events': typeof LovableEmailEventsRoute
   '/app/': typeof AuthenticatedAppIndexRoute
@@ -606,6 +629,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/mcp': typeof McpRoute
+  '/partnerships': typeof PartnershipsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
@@ -635,6 +659,7 @@ export interface FileRoutesByTo {
   '/admin/integrity': typeof AuthenticatedAdminIntegrityRoute
   '/admin/landing': typeof AuthenticatedAdminLandingRoute
   '/admin/marketing': typeof AuthenticatedAdminMarketingRoute
+  '/admin/partnerships': typeof AuthenticatedAdminPartnershipsRoute
   '/admin/signups': typeof AuthenticatedAdminSignupsRoute
   '/admin/tracking': typeof AuthenticatedAdminTrackingRoute
   '/admin/walkthrough': typeof AuthenticatedAdminWalkthroughRoute
@@ -670,6 +695,7 @@ export interface FileRoutesByTo {
   '/project-intro/$templateId': typeof AuthenticatedProjectIntroTemplateIdRoute
   '/api/public/early-access': typeof ApiPublicEarlyAccessRoute
   '/api/public/gemini-test': typeof ApiPublicGeminiTestRoute
+  '/api/public/partnership-brochure': typeof ApiPublicPartnershipBrochureRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/lovable/email/events': typeof LovableEmailEventsRoute
   '/app': typeof AuthenticatedAppIndexRoute
@@ -688,6 +714,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/mcp': typeof McpRoute
+  '/partnerships': typeof PartnershipsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
@@ -718,6 +745,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/integrity': typeof AuthenticatedAdminIntegrityRoute
   '/_authenticated/admin/landing': typeof AuthenticatedAdminLandingRoute
   '/_authenticated/admin/marketing': typeof AuthenticatedAdminMarketingRoute
+  '/_authenticated/admin/partnerships': typeof AuthenticatedAdminPartnershipsRoute
   '/_authenticated/admin/signups': typeof AuthenticatedAdminSignupsRoute
   '/_authenticated/admin/tracking': typeof AuthenticatedAdminTrackingRoute
   '/_authenticated/admin/walkthrough': typeof AuthenticatedAdminWalkthroughRoute
@@ -753,6 +781,7 @@ export interface FileRoutesById {
   '/_authenticated/project-intro/$templateId': typeof AuthenticatedProjectIntroTemplateIdRoute
   '/api/public/early-access': typeof ApiPublicEarlyAccessRoute
   '/api/public/gemini-test': typeof ApiPublicGeminiTestRoute
+  '/api/public/partnership-brochure': typeof ApiPublicPartnershipBrochureRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/lovable/email/events': typeof LovableEmailEventsRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
@@ -771,6 +800,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/mcp'
+    | '/partnerships'
     | '/privacy'
     | '/reset-password'
     | '/terms'
@@ -801,6 +831,7 @@ export interface FileRouteTypes {
     | '/admin/integrity'
     | '/admin/landing'
     | '/admin/marketing'
+    | '/admin/partnerships'
     | '/admin/signups'
     | '/admin/tracking'
     | '/admin/walkthrough'
@@ -836,6 +867,7 @@ export interface FileRouteTypes {
     | '/project-intro/$templateId'
     | '/api/public/early-access'
     | '/api/public/gemini-test'
+    | '/api/public/partnership-brochure'
     | '/api/public/tts'
     | '/lovable/email/events'
     | '/app/'
@@ -852,6 +884,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/mcp'
+    | '/partnerships'
     | '/privacy'
     | '/reset-password'
     | '/terms'
@@ -881,6 +914,7 @@ export interface FileRouteTypes {
     | '/admin/integrity'
     | '/admin/landing'
     | '/admin/marketing'
+    | '/admin/partnerships'
     | '/admin/signups'
     | '/admin/tracking'
     | '/admin/walkthrough'
@@ -916,6 +950,7 @@ export interface FileRouteTypes {
     | '/project-intro/$templateId'
     | '/api/public/early-access'
     | '/api/public/gemini-test'
+    | '/api/public/partnership-brochure'
     | '/api/public/tts'
     | '/lovable/email/events'
     | '/app'
@@ -933,6 +968,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/mcp'
+    | '/partnerships'
     | '/privacy'
     | '/reset-password'
     | '/terms'
@@ -963,6 +999,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/integrity'
     | '/_authenticated/admin/landing'
     | '/_authenticated/admin/marketing'
+    | '/_authenticated/admin/partnerships'
     | '/_authenticated/admin/signups'
     | '/_authenticated/admin/tracking'
     | '/_authenticated/admin/walkthrough'
@@ -998,6 +1035,7 @@ export interface FileRouteTypes {
     | '/_authenticated/project-intro/$templateId'
     | '/api/public/early-access'
     | '/api/public/gemini-test'
+    | '/api/public/partnership-brochure'
     | '/api/public/tts'
     | '/lovable/email/events'
     | '/_authenticated/app/'
@@ -1016,6 +1054,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
   McpRoute: typeof McpRoute
+  PartnershipsRoute: typeof PartnershipsRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   TermsRoute: typeof TermsRoute
@@ -1040,6 +1079,7 @@ export interface RootRouteChildren {
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicEarlyAccessRoute: typeof ApiPublicEarlyAccessRoute
   ApiPublicGeminiTestRoute: typeof ApiPublicGeminiTestRoute
+  ApiPublicPartnershipBrochureRoute: typeof ApiPublicPartnershipBrochureRoute
   ApiPublicTtsRoute: typeof ApiPublicTtsRoute
   LovableEmailEventsRoute: typeof LovableEmailEventsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -1097,6 +1137,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partnerships': {
+      id: '/partnerships'
+      path: '/partnerships'
+      fullPath: '/partnerships'
+      preLoaderRoute: typeof PartnershipsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1307,6 +1354,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/marketing'
       fullPath: '/admin/marketing'
       preLoaderRoute: typeof AuthenticatedAdminMarketingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/partnerships': {
+      id: '/_authenticated/admin/partnerships'
+      path: '/admin/partnerships'
+      fullPath: '/admin/partnerships'
+      preLoaderRoute: typeof AuthenticatedAdminPartnershipsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/signups': {
@@ -1561,6 +1615,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicGeminiTestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/partnership-brochure': {
+      id: '/api/public/partnership-brochure'
+      path: '/api/public/partnership-brochure'
+      fullPath: '/api/public/partnership-brochure'
+      preLoaderRoute: typeof ApiPublicPartnershipBrochureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/tts': {
       id: '/api/public/tts'
       path: '/api/public/tts'
@@ -1693,6 +1754,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminIntegrityRoute: typeof AuthenticatedAdminIntegrityRoute
   AuthenticatedAdminLandingRoute: typeof AuthenticatedAdminLandingRoute
   AuthenticatedAdminMarketingRoute: typeof AuthenticatedAdminMarketingRoute
+  AuthenticatedAdminPartnershipsRoute: typeof AuthenticatedAdminPartnershipsRoute
   AuthenticatedAdminSignupsRoute: typeof AuthenticatedAdminSignupsRoute
   AuthenticatedAdminTrackingRoute: typeof AuthenticatedAdminTrackingRoute
   AuthenticatedAdminWalkthroughRoute: typeof AuthenticatedAdminWalkthroughRoute
@@ -1708,6 +1770,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminIntegrityRoute: AuthenticatedAdminIntegrityRoute,
   AuthenticatedAdminLandingRoute: AuthenticatedAdminLandingRoute,
   AuthenticatedAdminMarketingRoute: AuthenticatedAdminMarketingRoute,
+  AuthenticatedAdminPartnershipsRoute: AuthenticatedAdminPartnershipsRoute,
   AuthenticatedAdminSignupsRoute: AuthenticatedAdminSignupsRoute,
   AuthenticatedAdminTrackingRoute: AuthenticatedAdminTrackingRoute,
   AuthenticatedAdminWalkthroughRoute: AuthenticatedAdminWalkthroughRoute,
@@ -1726,6 +1789,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
   McpRoute: McpRoute,
+  PartnershipsRoute: PartnershipsRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   TermsRoute: TermsRoute,
@@ -1751,6 +1815,7 @@ const rootRouteChildren: RootRouteChildren = {
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicEarlyAccessRoute: ApiPublicEarlyAccessRoute,
   ApiPublicGeminiTestRoute: ApiPublicGeminiTestRoute,
+  ApiPublicPartnershipBrochureRoute: ApiPublicPartnershipBrochureRoute,
   ApiPublicTtsRoute: ApiPublicTtsRoute,
   LovableEmailEventsRoute: LovableEmailEventsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,

@@ -29,6 +29,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
             <Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-foreground">Terms of Use</Link>
             <Link to="/cookies" className="hover:text-foreground">Cookie Policy</Link>
+            <Link to="/partnerships" className="hover:text-foreground">Institutional Partnerships</Link>
             <Link to="/contact" className="hover:text-foreground">Contact</Link>
           </nav>
           <p>{COMPANY_LINE}</p>

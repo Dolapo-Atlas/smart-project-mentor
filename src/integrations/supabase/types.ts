@@ -1114,6 +1114,104 @@ export type Database = {
           },
         ]
       }
+      partnership_brochure: {
+        Row: {
+          file_name: string
+          id: boolean
+          size_bytes: number
+          storage_path: string
+          uploaded_at: string
+          uploaded_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          file_name: string
+          id?: boolean
+          size_bytes: number
+          storage_path: string
+          uploaded_at?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          file_name?: string
+          id?: boolean
+          size_bytes?: number
+          storage_path?: string
+          uploaded_at?: string
+          uploaded_by?: string | null
+        }
+        Relationships: []
+      }
+      partnership_enquiries: {
+        Row: {
+          country: string
+          created_at: string
+          full_name: string
+          id: string
+          job_title: string
+          learner_estimate: string
+          message: string
+          organisation: string
+          organisation_type: string
+          partnership_interest: string
+          privacy_notice_version: string
+          referrer: string | null
+          status: string
+          updated_at: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
+          work_email: string
+        }
+        ComputedFields: never
+        Insert: {
+          country?: string
+          created_at?: string
+          full_name: string
+          id?: string
+          job_title?: string
+          learner_estimate?: string
+          message?: string
+          organisation: string
+          organisation_type?: string
+          partnership_interest?: string
+          privacy_notice_version?: string
+          referrer?: string | null
+          status?: string
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+          work_email: string
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          job_title?: string
+          learner_estimate?: string
+          message?: string
+          organisation?: string
+          organisation_type?: string
+          partnership_interest?: string
+          privacy_notice_version?: string
+          referrer?: string | null
+          status?: string
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+          work_email?: string
+        }
+        Relationships: []
+      }
       performance_reviews: {
         Row: {
           created_at: string

@@ -14,3 +14,6 @@
 - Walkthrough registrations use a dedicated event/email-unique table and shared client/server validation; only admin-scoped server reads may expose attendee details.
 - Walkthrough owner notifications use a fixed-recipient template after saving; duplicate registration retries never resend or expose attendee membership.
 - Registration validation tests live in tests/ and run with bun test, outside the app TypeScript include.
+- Partnership enquiries are written only by the public server function (service role) after spam and duplicate checks; visitors have no table access and admins read and change stage through role-checked server functions, so the pipeline never depends on client-side trust.
+- The partnership brochure lives in a private bucket behind a single-row record and is served by a public download route; uploads go through an admin server function that checks real PDF bytes, so the public button only appears for a valid file.
+- Emails sent to an address typed into a public form use fixed wording with no visitor-supplied content, so the form cannot be used to relay messages.

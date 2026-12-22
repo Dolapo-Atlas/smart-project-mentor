@@ -38,6 +38,7 @@ export const Route = createFileRoute("/_authenticated/app")({
 const ADMIN_EMAILS = ["rasaqdolapo@gmail.com", "fuhad.dolapo@gmail.com"];
 
 const ADMIN_LINKS: NavItem[] = [
+  { to: "/admin/partnerships", label: "Partnerships", icon: Users },
   { to: "/admin/walkthrough", label: "Walkthrough registrations", icon: UserCheck },
   { to: "/admin/signups", label: "Early access signups", icon: UserCheck },
   { to: "/admin/analytics", label: "Analytics overview", icon: LayoutDashboard },

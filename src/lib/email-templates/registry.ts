@@ -25,9 +25,13 @@ import { template as purchaseAdminAlert } from './purchase-admin-alert'
 import { template as charterNudge } from './charter-nudge'
 import { template as accountActivity } from './account-activity'
 import { template as walkthroughRegistration } from './walkthrough-registration'
+import { template as partnershipEnquiry } from './partnership-enquiry'
+import { template as partnershipAcknowledgement } from './partnership-acknowledgement'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'walkthrough-registration': walkthroughRegistration,
+  'partnership-enquiry': partnershipEnquiry,
+  'partnership-acknowledgement': partnershipAcknowledgement,
   'account-activity': accountActivity,
   'charter-nudge': charterNudge,
   'early-access-signup': earlyAccessSignup,
